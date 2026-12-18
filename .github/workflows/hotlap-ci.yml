@@ -1,0 +1,30 @@
+name: Hotlap CI
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '1,16,31,46 * * * *'
+  repository_dispatch:
+    types: [hotlap-test]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: hotlap-2vcpu-ubuntu-2604-full
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Run Go tests
+        run: go test -count=1 ./...
+      - name: Run Go tests with the race detector
+        run: go test -race -count=1 ./...
