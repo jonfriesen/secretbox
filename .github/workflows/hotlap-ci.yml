@@ -1,6 +1,8 @@
 name: Hotlap CI
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   schedule:
@@ -14,6 +16,7 @@ permissions:
 
 jobs:
   test:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: hotlap-2vcpu-ubuntu-2604-full
     timeout-minutes: 15
     steps:
