@@ -1,4 +1,5 @@
-name: Hotlap CI
+name: Go Race Tests
+run-name: "secretbox · Go Race Tests · #${{ github.run_number }}"
 
 on:
   pull_request:
